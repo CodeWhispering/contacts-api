@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Fichário: agenda de contatos com telefones brasileiros validados, grupos, aniversários e importação/exportação em vCard e CSV." />
+    <meta name="theme-color" content="#f3ede2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Fichário — agenda de contatos</title>
+  </head>
+  <body>
+    <div class="app" id="app" data-view="list">
+      <header class="top">
+        <a class="brand" href="#/" aria-label="Fichário, início">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Fichário</span>
+        </a>
+        <label class="search">
+          <span class="visually-hidden">Buscar contatos</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg>
+          <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Nome, empresa, e-mail ou parte do número" />
+        </label>
+        <div class="top__actions">
+          <button type="button" class="btn" id="open-import">Importar</button>
+          <div class="menu">
+            <button type="button" class="btn" id="export-button" aria-haspopup="true" aria-expanded="false" aria-controls="export-menu">Exportar</button>
+            <div class="menu__list" id="export-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-export="vcf">vCard (.vcf) <small>celular, Google, Outlook</small></button>
+              <button type="button" role="menuitem" data-export="csv">Planilha (.csv) <small>abre no Excel</small></button>
+            </div>
+          </div>
+          <button type="button" class="btn btn--ink" id="new-contact">+ Novo contato</button>
+        </div>
+      </header>
+
+      <aside class="side" aria-label="Filtros">
+        <nav class="filters" id="filters">
+          <button type="button" class="filter is-active" data-filter="all"><span>Todos</span><span class="filter__count" id="count-all">0</span></button>
+          <button type="button" class="filter" data-filter="favorites"><span>★ Favoritos</span><span class="filter__count" id="count-fav">0</span></button>
+          <p class="side__title">Grupos <button type="button" class="link" id="manage-groups">organizar</button></p>
+          <div id="group-filters"></div>
+        </nav>
+        <section class="birthdays" aria-labelledby="bday-title">
+          <h2 class="side__title" id="bday-title">Aniversários · 30 dias</h2>
+          <ul id="birthdays"></ul>
+        </section>
+      </aside>
+
+      <section class="list" aria-label="Contatos">
+        <div class="list__bar">
+          <p class="list__summary" id="summary" aria-live="polite"></p>
+          <label class="sort">
+            <span class="visually-hidden">Ordenar por</span>
+            <select id="sort">
+              <option value="name">A–Z</option>
+              <option value="recent">Recentes</option>
+              <option value="company">Empresa</option>
+            </select>
+          </label>
+        </div>
+        <div class="list__body">
+          <ol class="contacts" id="contacts"></ol>
+          <nav class="rail" id="rail" aria-label="Filtrar por letra"></nav>
+        </div>
+        <button type="button" class="btn btn--ghost more" id="more" hidden>Carregar mais</button>
+        <div class="empty" id="empty" hidden></div>
+      </section>
+
+      <main class="detail" id="detail" aria-live="polite">
+        <button type="button" class="back" id="back">← Contatos</button>
+        <article class="card" id="card"></article>
+      </main>
+    </div>
+
+    <dialog class="dialog" id="import-dialog" aria-labelledby="import-title">
+      <form method="dialog" class="dialog__body" id="import-form">
+        <h2 id="import-title">Importar contatos</h2>
+        <p class="muted">vCard (.vcf) exportado do celular, iCloud ou Google, ou planilha CSV (Google Contatos, Outlook ou a exportação daqui). Antes de gravar, você vê uma prévia.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="import-file" accept=".vcf,.csv,text/vcard,text/x-vcard,text/csv" />
+          <strong id="drop-text">Escolha um arquivo ou arraste aqui</strong>
+          <small>até 2 MB e 5.000 contatos</small>
+        </label>
+        <p class="field-error" id="import-error" role="alert"></p>
+        <div class="report" id="import-report" hidden></div>
+        <div class="dialog__actions">
+          <button type="button" class="btn" id="import-cancel">Cancelar</button>
+          <button type="button" class="btn btn--ink" id="import-confirm" disabled>Importar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="groups-dialog" aria-labelledby="groups-title">
+      <div class="dialog__body">
+        <h2 id="groups-title">Grupos</h2>
+        <ul class="group-editor" id="group-editor"></ul>
+        <form class="group-new" id="group-new" novalidate>
+          <input id="group-name" maxlength="40" placeholder="Novo grupo, ex.: Clientes" aria-label="Nome do novo grupo" />
+          <button type="submit" class="btn">Criar</button>
+        </form>
+        <p class="field-error" id="group-error" role="alert"></p>
+        <div class="dialog__actions">
+          <button type="button" class="btn btn--ink" id="groups-close">Pronto</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="dialog" id="token-dialog" aria-labelledby="token-title">
+      <form method="dialog" class="dialog__body" id="token-form">
+        <h2 id="token-title">Token de acesso</h2>
+        <p class="muted">Este servidor exige o token definido em <code>API_TOKEN</code>. Ele fica só nesta aba do navegador.</p>
+        <input id="token-input" type="password" autocomplete="off" aria-label="Token" />
+        <p class="field-error" id="token-error" role="alert"></p>
+        <div class="dialog__actions">
+          <button type="submit" class="btn btn--ink">Entrar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

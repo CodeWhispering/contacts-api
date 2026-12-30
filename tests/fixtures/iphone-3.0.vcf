@@ -1,0 +1,21 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.0//EN
+N:Souza;Ana;Maria;;
+FN:Ana Maria Souza
+ORG:Estúdio Aurora;
+TITLE:Designer
+item1.TEL;type=pref:(11) 98765-4321
+item1.X-ABLabel:_$!<Mobile>!$_
+item2.EMAIL;type=INTERNET;type=WORK:ana@estudioaurora.com.br
+BDAY;X-APPLE-OMIT-YEAR=1604:1604-07-21
+CATEGORIES:Trabalho,Freelance
+NOTE:Prefere WhatsApp\, só depois das 14h\nTem dois sócios
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+FN:Rafael Lima
+TEL;VALUE=uri;TYPE="voice,cell":tel:+55-21-99999-0000
+EMAIL;TYPE=home:rafa@gmial.com
+BDAY:19950210
+END:VCARD
