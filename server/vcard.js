@@ -53,7 +53,7 @@ const EMAIL_TYPE = { pessoal: 'INTERNET,HOME', trabalho: 'INTERNET,WORK', outro:
 /** Um contato (como a API devolve) → texto vCard 3.0 com CRLF. */
 export function toVCard(contact) {
   const { given, family } = splitName(contact.name);
-  const lines = ['BEGIN:VCARD', 'VERSION:3.0', 'PRODID:-//NullVulp//Fichario contacts-api//PT', `N:${escapeValue(family)};${escapeValue(given)};;;`, `FN:${escapeValue(contact.name)}`];
+  const lines = ['BEGIN:VCARD', 'VERSION:3.0', 'PRODID:-//CodeWhispering//Fichario contacts-api//PT', `N:${escapeValue(family)};${escapeValue(given)};;;`, `FN:${escapeValue(contact.name)}`];
   if (contact.company) lines.push(`ORG:${escapeValue(contact.company)}`);
   if (contact.jobTitle) lines.push(`TITLE:${escapeValue(contact.jobTitle)}`);
   for (const phone of contact.phones ?? []) lines.push(`TEL;TYPE=${TEL_TYPE[phone.label] ?? 'VOICE'}:${phone.number}`);

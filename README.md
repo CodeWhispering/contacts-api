@@ -2,7 +2,7 @@
 
 # Fichário — API de contatos com agenda web
 
-[![Testes](https://github.com/NullVulp/contacts-api/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/contacts-api/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/contacts-api/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/contacts-api/actions/workflows/testes.yml)
 
 API REST de contatos em Node.js com SQLite embutido, e uma agenda web com cara de fichário de mesa. Ela valida telefones brasileiros (DDD, celular com 9, 0800), avisa sobre contatos duplicados, organiza por grupos, mostra os próximos aniversários e importa/exporta vCard e CSV no formato do celular, do Google Contatos e do Outlook.
 
@@ -131,7 +131,7 @@ Copie `.env.example` para `.env` se quiser mudar algo. Nenhuma variável é obri
 Requisitos: **Node.js 22.13 ou mais novo** (por causa do `node:sqlite`) e npm. Funciona no Windows, Linux e macOS.
 
 ```bash
-git clone https://github.com/NullVulp/contacts-api.git
+git clone https://github.com/CodeWhispering/contacts-api.git
 cd contacts-api
 npm install
 npm run dev      # API (3009) + agenda (5173) — abra http://localhost:5173
